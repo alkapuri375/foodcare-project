@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Food Donation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="form-container">
+    <h2>Login</h2>
+
+    <input type="text" id="loginUsername" placeholder="Username">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>New user? <a href="signup.html">Signup here</a></p>
+</div>
+
+<script src="three.min.js"></script>
+<script src="3d-bg.js"></script>
+
+<script>
+function login() {
+
+    let usernameInput = document.getElementById("loginUsername").value;
+    let passwordInput = document.getElementById("loginPassword").value;
+
+    let savedUsername = localStorage.getItem("signup_username");
+    let savedPassword = localStorage.getItem("signup_password");
+
+    if (!savedUsername || !savedPassword) {
+        alert("You are not signed up! Redirecting to signup page...");
+        window.location.href = "signup.html";
+        return;
+    }
+
+    if (usernameInput !== savedUsername) {
+        alert("Username not found! Please signup first.");
+        window.location.href = "signup.html";
+        return;
+    }
+
+    if (passwordInput !== savedPassword) {
+        alert("Incorrect password! Try again.");
+        return;
+    }
+
+    alert("Login Successful!");
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

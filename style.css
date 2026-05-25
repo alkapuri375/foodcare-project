@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
+    position:relative;
+}
+
+/* Animated Glow Background */
+
+body::before{
+    content:'';
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#7c3aed;
+    border-radius:50%;
+    top:-120px;
+    left:-120px;
+    filter:blur(140px);
+    opacity:0.5;
+    animation:moveGlow 8s infinite alternate;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#2563eb;
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    filter:blur(130px);
+    opacity:0.5;
+    animation:moveGlow2 10s infinite alternate;
+}
+
+@keyframes moveGlow{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(40px);
+    }
+}
+
+@keyframes moveGlow2{
+    from{
+        transform:translateX(0px);
+    }
+    to{
+        transform:translateX(-40px);
+    }
+}
+
+/* Glass Form */
+
+.form-container,
+form{
+    width:420px;
+    padding:40px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 10px 35px rgba(0,0,0,0.3);
+    z-index:10;
+    animation:fadeUp 1s ease;
+}
+
+/* Title */
+
+h2{
+    text-align:center;
+    color:white;
+    font-size:2.2rem;
+    margin-bottom:25px;
+    font-weight:700;
+}
+
+/* Inputs */
+
+input,
+select{
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    border:none;
+    border-radius:16px;
+    outline:none;
+    background:rgba(255,255,255,0.12);
+    color:white;
+    font-size:15px;
+    transition:0.3s ease;
+}
+
+input::placeholder{
+    color:rgba(255,255,255,0.75);
+}
+
+input:focus,
+select:focus{
+    background:rgba(255,255,255,0.18);
+    box-shadow:0 0 18px rgba(139,92,246,0.5);
+    transform:scale(1.02);
+}
+
+select option{
+    color:black;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:18px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(135deg,#8b5cf6,#6366f1);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.35s ease;
+    box-shadow:0 8px 22px rgba(139,92,246,0.4);
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(139,92,246,0.55);
+}
+
+/* Links */
+
+p{
+    text-align:center;
+    margin-top:18px;
+    color:white;
+}
+
+a{
+    color:#c4b5fd;
+    text-decoration:none;
+    font-weight:600;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* Animation */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

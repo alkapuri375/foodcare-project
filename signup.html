@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Signup</h2>
+
+    <form id="signupForm">
+
+        <input type="text" id="name" placeholder="Name" required><br>
+        <input type="date" id="dob" required><br>
+        <input type="email" id="email" placeholder="Email" required><br>
+        <input type="text" id="username" placeholder="Username" required><br>
+        <input type="password" id="password" placeholder="Password" required><br>
+
+        <select id="role" required>
+            <option value="">Select Role</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="NGO">NGO</option>
+            <option value="other">Other</option>
+        </select><br><br>
+
+        <button type="submit">Signup</button>
+    </form>
+
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let dob = document.getElementById("dob").value;
+            let email = document.getElementById("email").value;
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            let role = document.getElementById("role").value;
+
+            localStorage.setItem("signup_name", name);
+            localStorage.setItem("signup_dob", dob);
+            localStorage.setItem("signup_email", email);
+            localStorage.setItem("signup_role", role);
+            localStorage.setItem("signup_username", username);
+            localStorage.setItem("signup_password", password);
+
+            alert("Signup Successful!");
+            window.location.href = "dashboard.html";
+        });
+    </script>
+
+</body>
+</html>

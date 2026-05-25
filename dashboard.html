@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FoodCare — Dashboard</title>
+
+  <link rel="stylesheet" href="dashboard.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="app">
+
+<aside class="sidebar">
+
+<div class="brand">
+<div class="logo">🍲</div>
+<div>
+<h3>FoodCare</h3>
+<small>Helping hands</small>
+</div>
+</div>
+<nav class="menu">
+<button id="overviewBtn" class="menu-item active">🏠 Overview</button>
+<button id="donateBtn" class="menu-item">🍱 Donate Food</button>
+<button id="historyBtn" class="menu-item">📜 History</button>
+<button id="statsBtn" class="menu-item">📊 Statistics</button>
+<button id="settingsBtn" class="menu-item">⚙️ Settings</button>
+</nav>
+
+<div class="sidebar-footer">
+
+<button id="profileQuick" class="profile-btn">
+<span class="icon">👤</span>
+<span>My Profile</span>
+</button>
+
+</div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div>
+<h1 id="welcomeTitle">Welcome</h1>
+<p>Make the world kinder — one meal at a time.</p>
+</div>
+
+<button id="logoutBtn" class="primary">Logout</button>
+</header>
+
+<div class="cards">
+<div class="card">
+<h4>Total Food Donated</h4>
+<p class="big">250 kg</p>
+</div>
+
+<div class="card">
+<h4>Role</h4>
+<p class="big" id="userRoleCard">Volunteer</p>
+</div>
+
+<div class="card">
+<h4>Lives Helped</h4>
+<p class="big">120+</p>
+</div>
+</div>
+
+<div class="heroThought">
+<h2>“Small acts can transform the world.”</h2>
+<p>Keep donating, keep caring ❤️</p>
+</div>
+
+<div class="gallery">
+<div class="image-card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c"></div>
+<div class="image-card"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0"></div>
+<div class="image-card"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"></div>
+</div>
+<!-- Donate Food Section -->
+<section id="donateSection" style="display:none;">
+    <div class="heroThought">
+        <h2>🍱 Donate Food</h2>
+        <p>Help people by donating extra food.</p>
+
+        <input type="text" placeholder="Food Name">
+        <br><br>
+
+        <input type="number" placeholder="Quantity (kg)">
+        <br><br>
+
+        <button class="primary">Submit Donation</button>
+    </div>
+</section>
+
+<!-- History Section -->
+<section id="historySection" style="display:none;">
+    <div class="heroThought">
+        <h2>📜 Donation History</h2>
+
+        <table style="width:100%;margin-top:20px;">
+            <tr>
+                <th>Food</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Rice</td>
+                <td>10kg</td>
+                <td>Delivered</td>
+            </tr>
+
+            <tr>
+                <td>Bread</td>
+                <td>5kg</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section id="statsSection" style="display:none;">
+    <div class="heroThought">
+        <h2>📊 Statistics</h2>
+
+        <h3>Total Donations: 250kg</h3>
+        <h3>People Helped: 120+</h3>
+        <h3>Success Rate: 98%</h3>
+    </div>
+</section>
+
+<!-- Settings Section -->
+<section id="settingsSection" style="display:none;">
+    <div class="heroThought">
+        <h2>⚙️ Settings</h2>
+
+        <button class="primary">Change Password</button>
+        <br><br>
+
+        <button class="primary">Notifications</button>
+    </div>
+</section>
+
+</main>
+
+<aside id="profilePanel" class="profile-panel">
+
+<div class="profile-header">
+<div class="profile-pic-container">
+<img id="profilePic" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+<label for="profileImageInput" class="upload-btn">📷</label>
+<input type="file" id="profileImageInput" hidden>
+</div>
+
+<div class="profile-info">
+<h2 id="pfName">User</h2>
+<p id="pfEmail">email@example.com</p>
+</div>
+</div>
+
+<div class="profile-stats">
+
+<div class="stat-box">
+    <small>Role</small>
+    <strong id="pfRole">Volunteer</strong>
+</div>
+
+<div class="stat-box">
+    <small>Donations</small>
+    <strong>25</strong>
+</div>
+
+<div class="stat-box">
+    <small>People Helped</small>
+    <strong>120+</strong>
+</div>
+
+<div class="stat-box">
+    <small>Impact</small>
+    <strong>⭐ Excellent</strong>
+</div>
+
+</div>
+<div class="profile-actions">
+<button id="editProfile" class="primary">Edit Profile</button>
+<button id="closeProfilePanel" class="ghost">Close</button>
+</div>
+
+</aside>
+
+</div>
+
+<script src="3d-bg.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
